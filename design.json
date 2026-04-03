@@ -1,0 +1,514 @@
+{
+  "meta": {
+    "name": "FOGO-inspired Financial Dashboard Design System",
+    "version": "1.0.0",
+    "description": "High-level design and style guidelines extracted from the reference financial dashboard screenshot. Intended to guide AI and developers to recreate a similar look and feel in the FastPay project.",
+    "tone": [
+      "clean",
+      "modern",
+      "friendly",
+      "trustworthy",
+      "data-focused"
+    ]
+  },
+  "foundations": {
+    "layout": {
+      "page_background": {
+        "color": "#F4F6FB",
+        "description": "Soft, cool, light grey-blue background that makes white cards and blue accents pop."
+      },
+      "max_width": {
+        "value": 1440,
+        "unit": "px",
+        "description": "Design is optimized for a wide desktop dashboard around 1440px width. Content is centered with generous side padding."
+      },
+      "grid": {
+        "columns": 12,
+        "gutter": 24,
+        "unit": "px",
+        "description": "Use a 12-column grid with 24px gutters for aligning cards, charts, and sections."
+      },
+      "padding": {
+        "page_horizontal": 32,
+        "page_vertical": 24,
+        "card": 24,
+        "section_vertical": 24,
+        "unit": "px",
+        "description": "Consistent internal padding on cards and main layout. Cards feel airy but compact."
+      },
+      "spacing_scale": {
+        "unit": "px",
+        "values": {
+          "xs": 4,
+          "sm": 8,
+          "md": 12,
+          "lg": 16,
+          "xl": 24,
+          "2xl": 32,
+          "3xl": 40
+        },
+        "description": "Use this scale for vertical and horizontal spacing. Prefer 8, 12, 16, and 24px steps for most elements."
+      },
+      "radii": {
+        "sm": 6,
+        "md": 10,
+        "lg": 16,
+        "pill": 999,
+        "unit": "px",
+        "description": "Cards and inputs use around 16px corner radius. Smaller controls like badges use 999px (pill) radius."
+      },
+      "shadows": {
+        "card_soft": {
+          "offsetX": 0,
+          "offsetY": 18,
+          "blur": 45,
+          "spread": -12,
+          "color": "rgba(15, 35, 90, 0.12)",
+          "description": "Very soft, diffused shadow under cards to create a floating, friendly feel."
+        },
+        "card_hover": {
+          "offsetX": 0,
+          "offsetY": 24,
+          "blur": 60,
+          "spread": -18,
+          "color": "rgba(15, 35, 90, 0.18)",
+          "description": "Slightly stronger shadow on hover for clickable cards."
+        }
+      },
+      "dividers": {
+        "subtle": {
+          "color": "#E2E7F5",
+          "thickness": 1,
+          "unit": "px",
+          "description": "Use very light, low-contrast dividers to separate sections without clutter."
+        }
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "50": "#E6F0FF",
+          "100": "#CCE0FF",
+          "200": "#99C2FF",
+          "300": "#66A3FF",
+          "400": "#3385FF",
+          "500": "#2F6BFF",
+          "600": "#2251CC",
+          "700": "#183999",
+          "800": "#102666",
+          "900": "#0A183D",
+          "usage": "Core brand blue used for navigation, primary buttons, important cards, chart lines and accents."
+        },
+        "secondary": {
+          "teal_400": "#3FD0C9",
+          "teal_300": "#66DAD6",
+          "purple_400": "#7C5CFF",
+          "purple_300": "#A08FFF",
+          "usage": "Used as accent colors for charts and badges to distinguish multiple data series."
+        },
+        "semantic": {
+          "success": {
+            "bg": "#E5F7ED",
+            "icon": "#20B46A",
+            "text": "#1A8C54",
+            "usage": "Positive metrics, growth indicators, up arrows and badges."
+          },
+          "danger": {
+            "bg": "#FDECEE",
+            "icon": "#E55353",
+            "text": "#C63A3A",
+            "usage": "Negative metrics, down indicators, warning states."
+          },
+          "info": {
+            "bg": "#E6F0FF",
+            "icon": "#2F6BFF",
+            "text": "#2F6BFF",
+            "usage": "Neutral informational badges, icons, and category tags."
+          }
+        },
+        "neutrals": {
+          "100": "#FFFFFF",
+          "200": "#F7F9FC",
+          "300": "#EDF1F9",
+          "400": "#E2E7F5",
+          "500": "#C5CCE0",
+          "600": "#9AA2BC",
+          "700": "#707792",
+          "800": "#464B63",
+          "900": "#20243A",
+          "usage": "Backgrounds, card surfaces, borders, and text colors. Text generally uses 800/900 for headings and 600/700 for secondary."
+        },
+        "special_surfaces": {
+          "card_default": "#FFFFFF",
+          "card_highlight": "#2F6BFF",
+          "sidebar": "#FFFFFF",
+          "header": "#FFFFFF",
+          "chip_neutral_bg": "#F4F6FB",
+          "usage": "Key surfaces: main cards are white, featured summary card uses brand blue background."
+        }
+      }
+    },
+    "typography": {
+      "font_family": {
+        "primary": "\"SF Pro Display\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+        "description": "Rounded, modern sans-serif similar to SF Pro / Inter with good readability and friendly feel."
+      },
+      "scale": {
+        "xxl_display": {
+          "fontSize": 32,
+          "lineHeight": 40,
+          "fontWeight": 700,
+          "letterSpacing": -0.02,
+          "usage": "Very large metrics (main numbers like $689) and occasional hero headings."
+        },
+        "xl_title": {
+          "fontSize": 24,
+          "lineHeight": 32,
+          "fontWeight": 600,
+          "letterSpacing": -0.01,
+          "usage": "Page titles like 'Financial Dashboard'."
+        },
+        "lg_heading": {
+          "fontSize": 18,
+          "lineHeight": 24,
+          "fontWeight": 600,
+          "letterSpacing": 0,
+          "usage": "Card titles such as 'Total Revenue', 'Profit and Loss'."
+        },
+        "md_body_strong": {
+          "fontSize": 14,
+          "lineHeight": 20,
+          "fontWeight": 600,
+          "usage": "Prominent labels, key values inside small cards, sidebar section titles."
+        },
+        "md_body": {
+          "fontSize": 14,
+          "lineHeight": 20,
+          "fontWeight": 400,
+          "usage": "General body text, labels, menu items."
+        },
+        "sm_caption": {
+          "fontSize": 12,
+          "lineHeight": 16,
+          "fontWeight": 400,
+          "usage": "Meta information, timestamps, chip text."
+        }
+      }
+    },
+    "iconography": {
+      "style": "Rounded, minimal line icons and simple filled glyphs. Use subtle outlines and flat fills, no heavy skeuomorphism.",
+      "size": {
+        "small": 16,
+        "medium": 20,
+        "large": 24,
+        "unit": "px"
+      },
+      "treatment": "Icons generally appear within circles or pills with soft backgrounds. Use primary blue or neutral grey strokes with semantic colors where necessary."
+    }
+  },
+  "components": {
+    "app_shell": {
+      "header": {
+        "height": 72,
+        "background": "neutrals.100",
+        "layout": "Horizontal bar pinned to top, spanning full width. Left: brand/logo. Center: page title. Right: search bar and notification/user icons.",
+        "elements": [
+          "logo_block",
+          "page_title",
+          "search_input",
+          "icon_buttons"
+        ],
+        "behavior": "Header remains fixed while content scrolls if page is long."
+      },
+      "sidebar": {
+        "width": 260,
+        "background": "special_surfaces.sidebar",
+        "borderRight": "1px solid neutrals.300",
+        "sections": [
+          "logo_area",
+          "main_menu",
+          "support_section",
+          "promo_card"
+        ],
+        "style": "Very clean vertical navigation with icon + label items, active item strong blue pill, subtle section labels in smaller grey text."
+      },
+      "content_area": {
+        "background": "page_background.color",
+        "paddingTop": 24,
+        "paddingBottom": 24,
+        "description": "All main cards sit on the light grey-blue surface with consistent gaps and alignment to the grid."
+      }
+    },
+    "navigation": {
+      "sidebar_nav_item": {
+        "height": 44,
+        "paddingHorizontal": 16,
+        "borderRadius": "pill",
+        "iconSize": 18,
+        "typography": "md_body",
+        "default": {
+          "background": "transparent",
+          "iconColor": "neutrals.700",
+          "textColor": "neutrals.800"
+        },
+        "hover": {
+          "background": "neutrals.200"
+        },
+        "active": {
+          "background": "primary.500",
+          "iconColor": "neutrals.100",
+          "textColor": "neutrals.100",
+          "shadow": "card_soft"
+        },
+        "description": "Navigation list where the active item has a strong blue pill highlight with white text and icon."
+      },
+      "sidebar_section_label": {
+        "typography": "sm_caption",
+        "textColor": "neutrals.600",
+        "case": "sentence",
+        "spacingTop": 24,
+        "description": "Light grey section headers like 'Menu', 'Support'."
+      }
+    },
+    "cards": {
+      "base_card": {
+        "background": "special_surfaces.card_default",
+        "borderRadius": "lg",
+        "padding": 24,
+        "shadow": "card_soft",
+        "gap": 16,
+        "description": "Default building block for all content sections. Layout is usually vertical stack with header row, value row, and optional footer."
+      },
+      "stat_summary_card": {
+        "variant_default": {
+          "background": "special_surfaces.card_default",
+          "title_typography": "md_body",
+          "title_color": "neutrals.700",
+          "value_typography": "xxl_display",
+          "value_color": "neutrals.900",
+          "meta_row": "Horizontal row with trend_chip and supporting label text."
+        },
+        "variant_highlight": {
+          "background": "special_surfaces.card_highlight",
+          "title_typography": "md_body",
+          "title_color": "neutrals.100",
+          "value_typography": "xxl_display",
+          "value_color": "neutrals.100",
+          "meta_row": "Trend chips use lighter tints on top of blue and white text/icons."
+        },
+        "common": {
+          "icon_circle": {
+            "size": 28,
+            "background": "chip_neutral_bg or primary.50 depending on card",
+            "iconColor": "primary.500"
+          },
+          "trend_chip": {
+            "height": 22,
+            "borderRadius": "pill",
+            "paddingHorizontal": 10,
+            "layout": "Icon (arrow up/down) + percentage + small label.",
+            "positive": {
+              "background": "semantic.success.bg",
+              "textColor": "semantic.success.text",
+              "iconColor": "semantic.success.icon"
+            },
+            "negative": {
+              "background": "semantic.danger.bg",
+              "textColor": "semantic.danger.text",
+              "iconColor": "semantic.danger.icon"
+            }
+          }
+        },
+        "description": "Compact, rounded statistic cards used for Total Revenue, Total Expenses, New Profit, Cash Balance, etc."
+      },
+      "chart_card": {
+        "background": "special_surfaces.card_default",
+        "borderRadius": "lg",
+        "padding": 24,
+        "shadow": "card_soft",
+        "header": {
+          "layout": "Title left, legend or period selector right.",
+          "title_typography": "lg_heading",
+          "title_color": "neutrals.900"
+        },
+        "body": {
+          "grid": "Chart area with 16–24px padding inside.",
+          "axes_style": "Light grey grid lines (#E2E7F5), soft labels in neutrals.600."
+        },
+        "line_chart": {
+          "line_primary_color": "primary.500",
+          "line_secondary_color": "secondary.teal_400",
+          "line_width": 3,
+          "point_radius": 4,
+          "tooltip": {
+            "background": "neutrals.100",
+            "borderRadius": 999,
+            "shadow": "card_soft",
+            "value_color": "primary.500"
+          }
+        },
+        "bar_chart": {
+          "bar_primary_fill": "primary.500",
+          "bar_secondary_fill": "primary.300",
+          "corner_radius": 6,
+          "gap": 8
+        },
+        "description": "Data visualization cards with rounded corners, soft grid lines, and layered blue/teal/chart colors."
+      },
+      "list_card": {
+        "background": "special_surfaces.card_default",
+        "borderRadius": "lg",
+        "padding": 24,
+        "header": {
+          "title_typography": "lg_heading",
+          "title_color": "neutrals.900"
+        },
+        "item": {
+          "height": 56,
+          "layout": "Avatar or icon on left, primary text + secondary text in vertical stack, time/value on right.",
+          "divider": "subtle divider between items using neutrals.300"
+        },
+        "description": "Used for 'Today's Appointments' or similar vertical lists with avatars and metadata."
+      }
+    },
+    "controls": {
+      "button_primary": {
+        "height": 40,
+        "paddingHorizontal": 18,
+        "borderRadius": "pill",
+        "background": "primary.500",
+        "textColor": "neutrals.100",
+        "typography": "md_body_strong",
+        "hover": {
+          "background": "primary.600",
+          "shadow": "card_soft"
+        },
+        "focus": {
+          "ringColor": "primary.200",
+          "ringWidth": 2
+        },
+        "description": "Used sparingly for key CTAs like 'Fast Payments' card in sidebar."
+      },
+      "chip": {
+        "height": 24,
+        "borderRadius": "pill",
+        "paddingHorizontal": 12,
+        "typography": "sm_caption",
+        "background": "chip_neutral_bg",
+        "textColor": "neutrals.700",
+        "description": "Label-like small pills for filters, status labels, and small contextual tags."
+      },
+      "badge_counter": {
+        "size": 18,
+        "borderRadius": "pill",
+        "background": "danger.icon",
+        "textColor": "neutrals.100",
+        "typography": "sm_caption",
+        "description": "Small red pill used for notifications counters in sidebar (e.g., 'Messages 6')."
+      },
+      "search_input": {
+        "height": 40,
+        "background": "#F4F6FB",
+        "borderRadius": "pill",
+        "paddingHorizontal": 16,
+        "iconPlacement": "left",
+        "placeholderColor": "neutrals.600",
+        "textColor": "neutrals.900",
+        "shadow": "none",
+        "description": "Top bar search field using pill shape, subtle background, and search icon inside."
+      },
+      "icon_button": {
+        "size": 36,
+        "background": "neutrals.200",
+        "borderRadius": "pill",
+        "iconColor": "neutrals.800",
+        "hover": {
+          "background": "neutrals.300"
+        },
+        "description": "Circular background icon buttons used in header for notifications and profile."
+      },
+      "toggle": {
+        "style": "Compact pill toggle used more as segmented control or dropdown with period selector (e.g., 'This week').",
+        "description": "Use pill-shaped selectors aligned to the top-right of chart cards to switch timespan or filters."
+      }
+    },
+    "avatars": {
+      "sizes": {
+        "sm": 28,
+        "md": 36
+      },
+      "shape": "circle",
+      "border": {
+        "width": 2,
+        "color": "#FFFFFF"
+      },
+      "description": "Use circular avatars in list cards and appointments with slight white border when on colored backgrounds."
+    },
+    "promo_sidebar_card": {
+      "background": "primary.500",
+      "borderRadius": "lg",
+      "padding": 20,
+      "shadow": "card_soft",
+      "title_typography": "md_body_strong",
+      "title_color": "neutrals.100",
+      "body_typography": "sm_caption",
+      "body_color": "neutrals.100",
+      "description": "Prominent promotional block at bottom of sidebar with primary blue background and white text."
+    }
+  },
+  "page_patterns": {
+    "financial_dashboard": {
+      "header": {
+        "title": "Financial Dashboard",
+        "alignment": "left",
+        "spacingBelow": 24
+      },
+      "top_row": {
+        "description": "Row of four stat_summary_cards centered horizontally. First card (Total Revenue) uses highlight variant with blue background; others are white.",
+        "cards": 4,
+        "gap": 24
+      },
+      "middle_row": {
+        "description": "Left: large line_chart_card for 'Revenue and Expenses Over Time'. Right: bar_chart_card for 'Profit and Loss'. Both aligned to grid with equal height.",
+        "gap": 24
+      },
+      "right_column": {
+        "description": "Narrow right column list card for 'Today's Appointments' extending vertically next to charts.",
+        "width": "approx 25% of content width"
+      }
+    }
+  },
+  "interaction_and_motion": {
+    "hover": {
+      "cards": "Scale up by 1–2% with slightly stronger shadow to indicate interactivity.",
+      "buttons": "Darken background color by one step and increase shadow.",
+      "nav_items": "Background becomes a lighter neutral or primary shade depending on active state."
+    },
+    "focus": {
+      "outline": "Use 2px primary.200 glow for keyboard focus on buttons, inputs, and interactive cards."
+    },
+    "transitions": {
+      "default_duration_ms": 180,
+      "easing": "cubic-bezier(0.4, 0.0, 0.2, 1)",
+      "properties": [
+        "background-color",
+        "box-shadow",
+        "transform",
+        "color",
+        "border-color"
+      ]
+    }
+  },
+  "design_principles": {
+    "clarity_first": "Prioritize legibility of key metrics. Use high contrast for primary numbers and labels, and reduce visual noise elsewhere.",
+    "visual_hierarchy": "Use large numerals, strong blues, and card highlighting to guide the eye from main KPIs to charts to supporting details.",
+    "consistency": "Reuse card, chip, and typography patterns across the entire dashboard. Avoid introducing new shapes or component styles without necessity.",
+    "friendly_professional": "Rounded corners, pill-shaped controls, and soft shadows balance a friendly feel with professional financial content.",
+    "breathing_space": "Maintain generous spacing between cards and inside containers. Avoid crowding text or charts against edges.",
+    "limited_palette": "Stay within the defined blue, teal, purple, and semantic colors. Prefer using tints of blue and neutrals rather than new hues.",
+    "data_focus": "Charts and numbers should be easy to read at a glance. Use clear legends, consistent axis labels, and minimal grid lines.",
+    "accessibility": "Maintain sufficient contrast between text and backgrounds, especially inside the blue highlight card and on buttons. Ensure hit targets for buttons and nav items are at least 40px tall."
+  }
+}
+
+

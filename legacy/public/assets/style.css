@@ -1,0 +1,320 @@
+/* Legacy: FastPay Design System CSS (generated), not used in current layouts */
+
+/* Original contents from public/assets/style.css */
+
+::root {
+  /* Colors */
+  --color-primary-50: #E6F0FF;
+  --color-primary-100: #CCE0FF;
+  --color-primary-200: #99C2FF;
+  --color-primary-300: #66A3FF;
+  --color-primary-400: #3385FF;
+  --color-primary-500: #2F6BFF;
+  --color-primary-600: #2251CC;
+  --color-primary-700: #183999;
+  --color-primary-800: #102666;
+  --color-primary-900: #0A183D;
+
+  --color-neutral-100: #FFFFFF;
+  --color-neutral-200: #F7F9FC;
+  --color-neutral-300: #EDF1F9;
+  --color-neutral-400: #E2E7F5;
+  --color-neutral-500: #C5CCE0;
+  --color-neutral-600: #9AA2BC;
+  --color-neutral-700: #707792;
+  --color-neutral-800: #464B63;
+  --color-neutral-900: #20243A;
+
+  --color-surface-page-bg: #F4F6FB;
+  --color-surface-card: #FFFFFF;
+  --color-surface-card-highlight: #2F6BFF;
+  --color-surface-sidebar: #FFFFFF;
+  --color-surface-header: #FFFFFF;
+  --color-surface-chip: #F4F6FB;
+
+  --color-success-bg: #E5F7ED;
+  --color-success-text: #1A8C54;
+  --color-success-icon: #20B46A;
+  --color-danger-bg: #FDECEE;
+  --color-danger-text: #C63A3A;
+  --color-danger-icon: #E55353;
+
+  /* Typography */
+  --font-family-primary: "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --fs-display-xxl: 32px;
+  --lh-display-xxl: 40px;
+  --fs-title-xl: 24px;
+  --lh-title-xl: 32px;
+  --fs-heading-lg: 18px;
+  --lh-heading-lg: 24px;
+  --fs-body-md: 14px;
+  --lh-body-md: 20px;
+  --fs-caption-sm: 12px;
+  --lh-caption-sm: 16px;
+
+  /* Spacing */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+
+  --page-padding-x: 32px;
+  --page-padding-y: 24px;
+  --card-padding: 24px;
+  --card-gap-y: 16px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 18px 45px -12px rgba(15, 35, 90, 0.12);
+  --shadow-card-hover: 0 24px 60px -18px rgba(15, 35, 90, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-primary);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body-md);
+  color: var(--color-neutral-900);
+  background-color: var(--color-surface-page-bg);
+}
+
+a {
+  color: var(--color-primary-500);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* App shell */
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background-color: var(--color-surface-page-bg);
+}
+
+.app-shell__sidebar {
+  background-color: var(--color-surface-sidebar);
+  border-right: 1px solid var(--color-neutral-300);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-shell__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-heading-lg);
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+.app-shell__nav-section-label {
+  font-size: var(--fs-caption-sm);
+  line-height: var(--lh-caption-sm);
+  color: var(--color-neutral-600);
+  margin: 24px 0 8px;
+}
+
+.app-shell__nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.app-shell__nav-item {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  color: var(--color-neutral-800);
+  cursor: pointer;
+  transition: background-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+}
+
+.app-shell__nav-item:hover {
+  background-color: var(--color-neutral-200);
+}
+
+.app-shell__nav-item--active {
+  background-color: var(--color-primary-500);
+  color: var(--color-neutral-100);
+  box-shadow: var(--shadow-card);
+}
+
+.app-shell__promo {
+  margin-top: auto;
+  background-color: var(--color-primary-500);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  color: var(--color-neutral-100);
+  box-shadow: var(--shadow-card);
+}
+
+.app-shell__content-column {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-shell__header {
+  height: 72px;
+  background-color: var(--color-surface-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--page-padding-x);
+}
+
+.app-shell__page-title {
+  font-size: var(--fs-title-xl);
+  line-height: var(--lh-title-xl);
+  font-weight: 600;
+  color: var(--color-neutral-900);
+}
+
+.app-shell__search {
+  flex: 0 0 320px;
+}
+
+.search-input {
+  width: 100%;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  border: none;
+  padding: 0 16px;
+  background-color: var(--color-surface-chip);
+  font-size: var(--fs-body-md);
+  color: var(--color-neutral-900);
+}
+
+.search-input::placeholder {
+  color: var(--color-neutral-600);
+}
+
+.app-shell__main {
+  flex: 1;
+  padding: var(--page-padding-y) var(--page-padding-x);
+}
+
+/* Cards */
+
+.card {
+  background-color: var(--color-surface-card);
+  border-radius: var(--radius-lg);
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-card);
+}
+
+.card--highlight {
+  background-color: var(--color-surface-card-highlight);
+  color: var(--color-neutral-100);
+}
+
+.card + .card {
+  margin-top: var(--space-5);
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-body-md);
+  font-weight: 600;
+  padding: 0 18px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primary-500);
+  color: var(--color-neutral-100);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-600);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-secondary {
+  background-color: var(--color-neutral-200);
+  color: var(--color-neutral-800);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-neutral-300);
+}
+
+/* Forms (generic) */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 400px;
+}
+
+label {
+  font-size: var(--fs-caption-sm);
+  line-height: var(--lh-caption-sm);
+  color: var(--color-neutral-700);
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"] {
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-neutral-300);
+  padding: 0 10px;
+  font-size: var(--fs-body-md);
+}
+
+input:focus {
+  outline: 2px solid rgba(198, 212, 255, 0.9);
+  outline-offset: 0;
+}
+
+/* Utility */
+
+.layout-centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 72px);
+}
+
+

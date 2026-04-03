@@ -1,0 +1,12 @@
+/* Lender area specific overrides (scoped under .lender-layout).
+ *
+ * Currently minimal; reserved for future lender-only styling so that
+ * changes here do not impact admin or customer areas.
+ */
+
+.lender-layout .card {
+    /* Example: subtle visual distinction for lender cards */
+    border-color: #c7d2fe;
+}
+
+

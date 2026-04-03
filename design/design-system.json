@@ -1,0 +1,583 @@
+{
+  "meta": {
+    "name": "FastPay Design System",
+    "version": "1.0.0",
+    "basedOn": "FOGO-inspired Financial Dashboard",
+    "description": "Comprehensive design-system specification for the FastPay app. This file is written for AI agents and developers to apply consistent, pixel-level styling and high-level design principles when building new features.",
+    "usage": [
+      "Treat this file as the single source of truth for styling.",
+      "When generating UI, always reference tokens under foundations first, then component definitions, then page patterns.",
+      "Do not introduce new colors, radii, typography sizes, or shadow styles unless explicitly added here."
+    ]
+  },
+  "foundations": {
+    "colorTokens": {
+      "primary": {
+        "primary-50": "#E6F0FF",
+        "primary-100": "#CCE0FF",
+        "primary-200": "#99C2FF",
+        "primary-300": "#66A3FF",
+        "primary-400": "#3385FF",
+        "primary-500": "#2F6BFF",
+        "primary-600": "#2251CC",
+        "primary-700": "#183999",
+        "primary-800": "#102666",
+        "primary-900": "#0A183D"
+      },
+      "secondary": {
+        "teal-300": "#66DAD6",
+        "teal-400": "#3FD0C9",
+        "purple-300": "#A08FFF",
+        "purple-400": "#7C5CFF"
+      },
+      "semantic": {
+        "success-bg": "#E5F7ED",
+        "success-text": "#1A8C54",
+        "success-icon": "#20B46A",
+        "danger-bg": "#FDECEE",
+        "danger-text": "#C63A3A",
+        "danger-icon": "#E55353",
+        "info-bg": "#E6F0FF",
+        "info-text": "#2F6BFF",
+        "info-icon": "#2F6BFF"
+      },
+      "neutral": {
+        "neutral-100": "#FFFFFF",
+        "neutral-200": "#F7F9FC",
+        "neutral-300": "#EDF1F9",
+        "neutral-400": "#E2E7F5",
+        "neutral-500": "#C5CCE0",
+        "neutral-600": "#9AA2BC",
+        "neutral-700": "#707792",
+        "neutral-800": "#464B63",
+        "neutral-900": "#20243A"
+      },
+      "surface": {
+        "page-bg": "#F4F6FB",
+        "surface-card": "#FFFFFF",
+        "surface-card-highlight": "#2F6BFF",
+        "surface-sidebar": "#FFFFFF",
+        "surface-header": "#FFFFFF",
+        "surface-chip": "#F4F6FB"
+      }
+    },
+    "typographyTokens": {
+      "fontFamilies": {
+        "primary": "\"SF Pro Display\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+      },
+      "textStyles": {
+        "display-xxl": {
+          "fontFamily": "primary",
+          "fontSize": 32,
+          "lineHeight": 40,
+          "fontWeight": 700,
+          "letterSpacing": -0.02
+        },
+        "title-xl": {
+          "fontFamily": "primary",
+          "fontSize": 24,
+          "lineHeight": 32,
+          "fontWeight": 600,
+          "letterSpacing": -0.01
+        },
+        "heading-lg": {
+          "fontFamily": "primary",
+          "fontSize": 18,
+          "lineHeight": 24,
+          "fontWeight": 600,
+          "letterSpacing": 0
+        },
+        "body-md-strong": {
+          "fontFamily": "primary",
+          "fontSize": 14,
+          "lineHeight": 20,
+          "fontWeight": 600
+        },
+        "body-md": {
+          "fontFamily": "primary",
+          "fontSize": 14,
+          "lineHeight": 20,
+          "fontWeight": 400
+        },
+        "caption-sm": {
+          "fontFamily": "primary",
+          "fontSize": 12,
+          "lineHeight": 16,
+          "fontWeight": 400
+        }
+      }
+    },
+    "spacingTokens": {
+      "unit": "px",
+      "scale": {
+        "space-0": 0,
+        "space-1": 4,
+        "space-2": 8,
+        "space-3": 12,
+        "space-4": 16,
+        "space-5": 24,
+        "space-6": 32,
+        "space-7": 40
+      },
+      "page": {
+        "padding-x": 32,
+        "padding-y": 24,
+        "section-gap-y": 24
+      },
+      "card": {
+        "padding-all": 24,
+        "content-gap-y": 16
+      }
+    },
+    "radiusTokens": {
+      "radius-sm": 6,
+      "radius-md": 10,
+      "radius-lg": 16,
+      "radius-pill": 999
+    },
+    "shadowTokens": {
+      "shadow-card": {
+        "offsetX": 0,
+        "offsetY": 18,
+        "blurRadius": 45,
+        "spreadRadius": -12,
+        "color": "rgba(15, 35, 90, 0.12)"
+      },
+      "shadow-card-hover": {
+        "offsetX": 0,
+        "offsetY": 24,
+        "blurRadius": 60,
+        "spreadRadius": -18,
+        "color": "rgba(15, 35, 90, 0.18)"
+      }
+    },
+    "layoutTokens": {
+      "grid": {
+        "columns": 12,
+        "gutter": 24,
+        "maxWidth": 1440
+      },
+      "header": {
+        "height": 72
+      },
+      "sidebar": {
+        "width": 260
+      }
+    },
+    "iconTokens": {
+      "sizes": {
+        "icon-sm": 16,
+        "icon-md": 20,
+        "icon-lg": 24
+      },
+      "style": "Rounded, minimal, flat icons. Use primary and neutral colors or semantic colors according to context."
+    }
+  },
+  "components": {
+    "AppShell": {
+      "Header": {
+        "backgroundColor": "surface-header",
+        "heightToken": "header.height",
+        "paddingX": "spacingTokens.page.padding-x",
+        "paddingY": 16,
+        "borderBottom": {
+          "width": 0,
+          "colorToken": null
+        },
+        "layout": {
+          "type": "flex-row",
+          "alignItems": "center",
+          "justifyContent": "space-between"
+        },
+        "sections": {
+          "left": [
+            "Logo",
+            "AppTitle"
+          ],
+          "center": [],
+          "right": [
+            "SearchInput",
+            "IconButton.Notification",
+            "IconButton.Profile"
+          ]
+        }
+      },
+      "Sidebar": {
+        "widthToken": "sidebar.width",
+        "backgroundColor": "surface-sidebar",
+        "borderRight": {
+          "width": 1,
+          "colorToken": "neutral-300"
+        },
+        "paddingX": 24,
+        "paddingY": 24,
+        "sections": {
+          "top": [
+            "LogoBlock"
+          ],
+          "middle": [
+            "SidebarSection.Menu"
+          ],
+          "bottom": [
+            "SidebarSection.Support",
+            "SidebarPromoCard"
+          ]
+        }
+      },
+      "ContentArea": {
+        "backgroundColor": "page-bg",
+        "paddingX": "spacingTokens.page.padding-x",
+        "paddingY": "spacingTokens.page.padding-y",
+        "layout": {
+          "type": "grid",
+          "columnsToken": "grid.columns",
+          "gutterToken": "grid.gutter"
+        }
+      }
+    },
+    "Navigation": {
+      "SidebarNavItem": {
+        "height": 44,
+        "paddingX": 16,
+        "borderRadiusToken": "radius-pill",
+        "iconSizeToken": "icon-md",
+        "textStyleToken": "body-md",
+        "states": {
+          "default": {
+            "backgroundColor": "transparent",
+            "iconColorToken": "neutral-700",
+            "textColorToken": "neutral-800"
+          },
+          "hover": {
+            "backgroundColorToken": "neutral-200"
+          },
+          "active": {
+            "backgroundColorToken": "primary-500",
+            "iconColorToken": "neutral-100",
+            "textColorToken": "neutral-100",
+            "shadowToken": "shadow-card"
+          }
+        },
+        "spacing": {
+          "iconToLabel": 12
+        }
+      },
+      "SidebarSectionLabel": {
+        "textStyleToken": "caption-sm",
+        "textColorToken": "neutral-600",
+        "marginTop": 24,
+        "marginBottom": 8
+      }
+    },
+    "Cards": {
+      "BaseCard": {
+        "backgroundColorToken": "surface-card",
+        "borderRadiusToken": "radius-lg",
+        "paddingToken": "card.padding-all",
+        "shadowToken": "shadow-card",
+        "layout": {
+          "type": "flex-col",
+          "gapToken": "card.content-gap-y"
+        }
+      },
+      "KpiCard": {
+        "extends": "BaseCard",
+        "header": {
+          "titleTextStyleToken": "body-md",
+          "titleColorToken": "neutral-700",
+          "iconCircle": {
+            "size": 28,
+            "backgroundColorToken": "surface-chip",
+            "iconColorToken": "primary-500"
+          }
+        },
+        "value": {
+          "textStyleToken": "display-xxl",
+          "colorToken": "neutral-900"
+        },
+        "metaRow": {
+          "layout": "inline",
+          "gap": 8,
+          "trendChip": "TrendChip"
+        },
+        "variants": {
+          "highlight": {
+            "backgroundColorToken": "surface-card-highlight",
+            "valueColorToken": "neutral-100",
+            "titleColorToken": "neutral-100",
+            "iconCircle": {
+              "backgroundColorToken": "primary-400",
+              "iconColorToken": "neutral-100"
+            },
+            "trendChipOverrides": {
+              "positive": {
+                "backgroundColorToken": "primary-400",
+                "textColorToken": "neutral-100"
+              }
+            }
+          }
+        }
+      },
+      "ChartCard": {
+        "extends": "BaseCard",
+        "header": {
+          "titleTextStyleToken": "heading-lg",
+          "titleColorToken": "neutral-900",
+          "rightContent": [
+            "Chip.PeriodSelector",
+            "Legend"
+          ]
+        },
+        "chartArea": {
+          "padding": 8,
+          "gridLineColorToken": "neutral-400",
+          "axisLabelTextStyleToken": "caption-sm",
+          "axisLabelColorToken": "neutral-600"
+        },
+        "lineChartDefaults": {
+          "linePrimaryColorToken": "primary-500",
+          "lineSecondaryColorToken": "teal-400",
+          "lineWidth": 3,
+          "pointRadius": 4,
+          "tooltip": {
+            "backgroundColorToken": "surface-card",
+            "borderRadiusToken": "radius-pill",
+            "shadowToken": "shadow-card",
+            "textColorToken": "primary-500",
+            "textStyleToken": "body-md-strong"
+          }
+        },
+        "barChartDefaults": {
+          "barPrimaryColorToken": "primary-500",
+          "barSecondaryColorToken": "primary-300",
+          "cornerRadius": 6,
+          "barGap": 8
+        }
+      },
+      "ListCard": {
+        "extends": "BaseCard",
+        "header": {
+          "titleTextStyleToken": "heading-lg",
+          "titleColorToken": "neutral-900"
+        },
+        "item": {
+          "height": 56,
+          "layout": {
+            "type": "flex-row",
+            "alignItems": "center",
+            "justifyContent": "space-between"
+          },
+          "content": {
+            "left": [
+              "Avatar",
+              "TextBlock"
+            ],
+            "right": [
+              "TimeOrValue"
+            ]
+          },
+          "textPrimary": {
+            "textStyleToken": "body-md-strong",
+            "colorToken": "neutral-900"
+          },
+          "textSecondary": {
+            "textStyleToken": "caption-sm",
+            "colorToken": "neutral-600"
+          },
+          "divider": {
+            "thickness": 1,
+            "colorToken": "neutral-300"
+          }
+        }
+      },
+      "SidebarPromoCard": {
+        "backgroundColorToken": "primary-500",
+        "borderRadiusToken": "radius-lg",
+        "padding": 20,
+        "shadowToken": "shadow-card",
+        "titleTextStyleToken": "body-md-strong",
+        "titleColorToken": "neutral-100",
+        "bodyTextStyleToken": "caption-sm",
+        "bodyColorToken": "neutral-100",
+        "button": "PrimaryButton"
+      }
+    },
+    "Controls": {
+      "PrimaryButton": {
+        "height": 40,
+        "paddingX": 18,
+        "borderRadiusToken": "radius-pill",
+        "backgroundColorToken": "primary-500",
+        "textColorToken": "neutral-100",
+        "textStyleToken": "body-md-strong",
+        "states": {
+          "default": {
+            "backgroundColorToken": "primary-500",
+            "shadowToken": null
+          },
+          "hover": {
+            "backgroundColorToken": "primary-600",
+            "shadowToken": "shadow-card"
+          },
+          "disabled": {
+            "backgroundColorToken": "neutral-400",
+            "textColorToken": "neutral-200"
+          }
+        },
+        "focusRing": {
+          "width": 2,
+          "colorToken": "primary-200"
+        }
+      },
+      "SecondaryButton": {
+        "height": 40,
+        "paddingX": 18,
+        "borderRadiusToken": "radius-pill",
+        "backgroundColorToken": "neutral-200",
+        "textColorToken": "neutral-800",
+        "textStyleToken": "body-md-strong",
+        "states": {
+          "hover": {
+            "backgroundColorToken": "neutral-300"
+          }
+        }
+      },
+      "IconButton": {
+        "size": 36,
+        "borderRadiusToken": "radius-pill",
+        "backgroundColorToken": "neutral-200",
+        "iconColorToken": "neutral-800",
+        "states": {
+          "hover": {
+            "backgroundColorToken": "neutral-300"
+          }
+        }
+      },
+      "SearchInput": {
+        "height": 40,
+        "borderRadiusToken": "radius-pill",
+        "backgroundColorToken": "surface-chip",
+        "paddingX": 16,
+        "iconPlacement": "left",
+        "textStyleToken": "body-md",
+        "textColorToken": "neutral-900",
+        "placeholderColorToken": "neutral-600",
+        "border": {
+          "width": 0,
+          "colorToken": null
+        }
+      },
+      "TrendChip": {
+        "height": 22,
+        "borderRadiusToken": "radius-pill",
+        "paddingX": 10,
+        "layout": "inline",
+        "textStyleToken": "caption-sm",
+        "variants": {
+          "positive": {
+            "backgroundColorToken": "success-bg",
+            "textColorToken": "success-text",
+            "iconColorToken": "success-icon"
+          },
+          "negative": {
+            "backgroundColorToken": "danger-bg",
+            "textColorToken": "danger-text",
+            "iconColorToken": "danger-icon"
+          }
+        }
+      },
+      "Chip": {
+        "height": 24,
+        "borderRadiusToken": "radius-pill",
+        "paddingX": 12,
+        "backgroundColorToken": "surface-chip",
+        "textStyleToken": "caption-sm",
+        "textColorToken": "neutral-700"
+      },
+      "BadgeCounter": {
+        "size": 18,
+        "borderRadiusToken": "radius-pill",
+        "backgroundColorToken": "danger-icon",
+        "textColorToken": "neutral-100",
+        "textStyleToken": "caption-sm"
+      }
+    },
+    "Avatars": {
+      "Avatar": {
+        "shape": "circle",
+        "sizes": {
+          "sm": 28,
+          "md": 36
+        },
+        "border": {
+          "width": 2,
+          "colorToken": "neutral-100"
+        }
+      }
+    }
+  },
+  "pagePatterns": {
+    "FinancialDashboard": {
+      "description": "Default dashboard layout for FastPay. Use as a reference for any new analytic or overview pages.",
+      "rows": [
+        {
+          "name": "KPI Row",
+          "type": "grid",
+          "columnsSpanned": 12,
+          "cards": 4,
+          "component": "Cards.KpiCard",
+          "gapToken": "grid.gutter",
+          "notes": "First KPI card uses highlight variant; others use default variant."
+        },
+        {
+          "name": "Charts Row",
+          "type": "grid",
+          "columnsSpanned": 12,
+          "layout": "8/4 split",
+          "leftComponent": "Cards.ChartCard#line",
+          "rightComponent": "Cards.ChartCard#bar",
+          "gapToken": "grid.gutter"
+        },
+        {
+          "name": "Right Sidebar List",
+          "type": "fixed-width",
+          "component": "Cards.ListCard",
+          "widthFraction": 0.25
+        }
+      ]
+    }
+  },
+  "interactionAndMotion": {
+    "hover": {
+      "cards": "Apply shadow-card-hover and optional transform: scale(1.01).",
+      "buttons": "Darken background to next token (e.g., primary-600) and apply shadow-card.",
+      "navItems": "Switch to neutral-200 background, or primary-500 for active."
+    },
+    "focus": {
+      "outline": "For keyboard focus on interactive elements, draw 2px outline using primary-200 outside the component border radius."
+    },
+    "transitions": {
+      "durationMs": 180,
+      "easing": "cubic-bezier(0.4, 0.0, 0.2, 1)",
+      "properties": [
+        "background-color",
+        "box-shadow",
+        "transform",
+        "color",
+        "border-color"
+      ]
+    }
+  },
+  "designGuidelines": {
+    "visualHierarchy": "Lead with the most important financial numbers in large, bold type. Use highlighted blue cards and strong blues to draw the eye to primary KPIs.",
+    "consistency": "Always use tokens from the foundations section. Do not hardcode values that cannot be mapped back to a token.",
+    "spacingAndBreathingRoom": "Prefer 16px and 24px spacing between major elements; never allow text or charts to touch card edges.",
+    "colorUsage": "Use primary blues for navigation, actions, key data lines, and highlighted KPI cards. Reserve accent teals and purples for secondary data series and small accents.",
+    "shapeLanguage": "Use rounded rectangles (16px radius) for cards and pill shapes (999px radius) for chips, nav highlights, search inputs, and buttons.",
+    "dataDensity": "Keep charts and lists readable. Use subtle gridlines, soft neutral labels, and avoid cluttering cards with more than 2–3 core actions.",
+    "accessibility": "Maintain WCAG-friendly contrast for all text; avoid placing low-contrast text on blue highlight surfaces. Ensure all interactive elements are at least 40px in height and have visible focus indicators.",
+    "tone": "The interface should feel modern, trustworthy, and calm. Avoid overly saturated colors or harsh borders; rely on soft shadows and subtle tints instead."
+  }
+}
+
+

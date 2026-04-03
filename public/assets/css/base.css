@@ -1,0 +1,48 @@
+/* Base styles: reset, typography, and design tokens shared across areas */
+
+:root {
+    --bg-page: #F5F7FB;
+    --bg-card: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+    --primary: #2563EB;
+    --primary-dark: #1E4FCB;
+    --border-radius: 14px;
+    --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background: var(--bg-page);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+
